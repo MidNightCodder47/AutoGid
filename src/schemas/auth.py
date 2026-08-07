@@ -6,7 +6,7 @@ class SignUpRequest(BaseModel):
     password: str = Field(min_length=8)
     password_confirm:str
 
-    @model_validator
+    @model_validator(mode='after')
     def validate_password(self):
         if self.password != self.password_confirm:
             raise ValueError("Passwords don't match")

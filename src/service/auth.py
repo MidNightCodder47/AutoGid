@@ -1,14 +1,16 @@
-from asyncpg import UniqueViolationError
-from fastapi import HTTPException,status
+from typing import Annotated
 
-from src.core.securtity import hash_password, crate_access_token, create_refresh_token, verify_password, \
+from asyncpg import UniqueViolationError
+from fastapi import HTTPException, status, Depends
+
+from src.core.securtity import hash_password, create_refresh_token, verify_password, \
     decode_refresh_token, create_access_token
-from src.db.repo import UserRepository
+from src.repository.user import UserRepository
 from src.schemas.auth import SignUpRequest, TokenPair
 
 
 class AuthService:
-    def __init__(self,repository:UserRepository):
+    def __init__(self,repository:Annotated[UserRepository, Depends()]):
         self.repository = repository
 
     async def sign_up(self,request = SignUpRequest) -> TokenPair:
@@ -19,7 +21,7 @@ class AuthService:
         except UniqueViolationError as e:
             raise HTTPException(status.HTTP_409_CONFLICT, "Email already registered") from e
 
-        access_token =crate_access_token(user['id'])
+        access_token =create_access_token(user['id'])
         refresh_token = create_refresh_token(user['id'])
 
         return TokenPair(access_token=access_token,refresh_token=refresh_token)
@@ -33,7 +35,7 @@ class AuthService:
         if not verify_password(request.password, user["password_hash"]):
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid credentials")
 
-        access_token =crate_access_token(user['id'])
+        access_token = create_access_token(user['id'])
         refresh_token = create_refresh_token(user['id'])
 
         return TokenPair(access_token=access_token,refresh_token=refresh_token)

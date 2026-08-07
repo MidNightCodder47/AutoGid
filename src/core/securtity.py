@@ -80,7 +80,5 @@ def decode_refresh_token(token:str)->int:
 
     user_id = int(payload["sub"])
     jti = payload["jti"]
-    #
-    # key = f"user:{user_id}:refresh:{jti}"
-    # exist = await
+
     return user_id
