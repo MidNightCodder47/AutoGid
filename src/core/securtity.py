@@ -14,7 +14,7 @@ _public_key: str | None = None
 
 def load_keys() -> None :
     global _private_key,_public_key
-    with open(settings.JWT_private_KEY_PATH) as f:
+    with open(settings.JWT_PRIVATE_KEY_PATH) as f:
         _private_key = f.read()
     with open(settings.JWT_PUBLIC_KEY_PATH) as f:
         _public_key = f.read()

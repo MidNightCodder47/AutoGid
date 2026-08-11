@@ -1,30 +1,39 @@
 import asyncio
 
+from asyncpg import UniqueViolationError
+
 import src.db.database as db
 from src.repository.base import BaseRepository
-from src.core.securtity import hash_password
+from src.core.securtity import hash_password, verify_password
 
 
 class UserRepository(BaseRepository):
 
     async def create_user(self,name:str, mail:str, password:str):
-        return await self.execute("""
-        Insert into users (name,email,password)
-        values (%s,%s,%s)
+        try:
+            hashed_password = hash_password(password)
+
+            return await self.execute("""
+            Insert into users (name,mail,password)
+            values (%s,%s,%s)
+            """,
+             (name,
+              mail,
+              hashed_password)
+            )
+        except Exception as e:
+            print("Error creating user",e)
+
+    async def find_user_by_mail(self, mail:str):
+        result = await self.fetch_row("""
+        select * from users where mail=%s
         """,
-         (name,
-          mail,
-          hash_password(password))
+         (mail,)
         )
 
+        return result
 
 
 
-    # `async def find_user(self,mail):
-    #
-    #     async with conn.cursor() as cursor:
-    #         await cursor.execute("select 1 from users where mail=%s",(mail,))
-    #     result = await cursor.fetchone()
-    #
 
 

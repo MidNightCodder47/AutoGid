@@ -16,9 +16,16 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> list[str]:
         return json.loads(self.CORS_ORIGINS)
 
+    # ── Database ──────────────────────────────────────
+    DB_HOST :str = "localhost"
+    DB_PORT :int = 3306
+    DB_USER :str = "root"
+    DB_PASSWORD :str = "root"
+    DB_NAME :str = "autogid"
+
     # ── JWT Auth ─────────────────────────────────────────
-    JWT_PRIVATE_KEY_PATH: str = "keys/private.pem"
-    JWT_PUBLIC_KEY_PATH: str = "keys/public.pem"
+    JWT_PRIVATE_KEY_PATH: str = "src/core/keys/private.pem"
+    JWT_PUBLIC_KEY_PATH: str = "src/core/keys/public.pem"
     JWT_ALGORITHM: str = "EdDSA"
     ACCESS_TOKEN_LIFETIME: int = 3600  # 1 hour
     REFRESH_TOKEN_LIFETIME: int = 604800  # 7 days

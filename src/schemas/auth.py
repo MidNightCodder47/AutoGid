@@ -2,6 +2,7 @@ from pydantic import BaseModel, EmailStr, Field, model_validator
 
 
 class SignUpRequest(BaseModel):
+    name: str
     email:EmailStr
     password: str = Field(min_length=8)
     password_confirm:str
