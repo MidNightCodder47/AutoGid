@@ -26,3 +26,8 @@ class TokenPair(BaseModel):
 
 class RefreshRequest(BaseModel):
     refresh_token: str
+
+
+class UserCars(BaseModel):
+    brand: str
+    model: str

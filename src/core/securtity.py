@@ -4,6 +4,7 @@ import uuid
 
 import jwt
 from fastapi import HTTPException,status
+from fastapi.params import Depends
 from passlib.hash import argon2
 
 
@@ -82,3 +83,8 @@ def decode_refresh_token(token:str)->int:
     jti = payload["jti"]
 
     return user_id
+
+
+def get_current_user_id():
+    current_user_id:int = (decode_access_token("eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3ODY2NjMxODcsImV4cCI6MTc4NjY2Njc4NywianRpIjoiY2VhNGZmZmUtYTAxNC00ZjI2LTkxOTUtOWUyNjRlNmJmYjA4In0.sBjZzb1lVsGpGL7IP5QpRWuUIXW_sT-G1R8JSLlF4KG-4ESB1qALp1HWgQCcmhsd3O4RClqD9KLb4sshSWalBQ"))
+    return current_user_id
