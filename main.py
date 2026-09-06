@@ -13,3 +13,4 @@ app.include_router(garage_router)
 async def root():
     return {"message": "Hello World"}
 
+# подключить поэтри и ruff

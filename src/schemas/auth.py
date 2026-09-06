@@ -28,6 +28,8 @@ class RefreshRequest(BaseModel):
     refresh_token: str
 
 
-class UserCars(BaseModel):
+class UserCarsRequest(BaseModel):
     brand: str
     model: str
+    color: str
+    number: str

@@ -10,6 +10,11 @@ from passlib.hash import argon2
 
 from src.core.config import settings
 
+
+from fastapi.security import OAuth2PasswordBearer
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/sign-in")
+
 _private_key: str | None = None
 _public_key: str | None = None
 
@@ -85,6 +90,6 @@ def decode_refresh_token(token:str)->int:
     return user_id
 
 
-def get_current_user_id():
-    current_user_id:int = (decode_access_token("eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMiIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3ODY2NjMxODcsImV4cCI6MTc4NjY2Njc4NywianRpIjoiY2VhNGZmZmUtYTAxNC00ZjI2LTkxOTUtOWUyNjRlNmJmYjA4In0.sBjZzb1lVsGpGL7IP5QpRWuUIXW_sT-G1R8JSLlF4KG-4ESB1qALp1HWgQCcmhsd3O4RClqD9KLb4sshSWalBQ"))
+def get_current_user_id(token:str = Depends(oauth2_scheme)):
+    current_user_id:int = decode_access_token(token)
     return current_user_id

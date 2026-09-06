@@ -2,6 +2,8 @@ import aiomysql
 
 import src.db.database as db
 
+# перейти-посмотреть на конекшн пулл
+
 class BaseRepository():
     def __init__(self,conn:aiomysql.Connection):
         self.conn=conn
@@ -19,12 +21,12 @@ class BaseRepository():
         async with self.conn.cursor() as cursor:
             await cursor.execute(query, *args)
             await self.conn.commit()
-        return cursor.fetchall()
+        return await cursor.fetchall()
 
 
     async def execute(self, query: str, *args) :
         async with self.conn.cursor() as cursor:
             await cursor.execute(query, *args)
             await self.conn.commit()
-        return cursor.lastrowid
+        return await cursor.lastrowid
 
